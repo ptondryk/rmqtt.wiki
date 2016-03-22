@@ -1,5 +1,9 @@
 # Examples
 
+## Example 1
+
+This example shows how to verify that `subscribe` was successful and how to call `await_new_message` with timeout.
+
 ```rust
 extern crate rmqtt;
 
@@ -16,7 +20,8 @@ fn main() {
             .connect() {
         Ok(ref mut mqtt_session) => {
             let subscribe_res = mqtt_session.subscribe("test-topic-2", 2);
-            match mqtt_session.await_subscribe_completed(subscribe_res.packet_id, None) {
+            match mqtt_session.await_subscribe_completed(
+                    subscribe_res.packet_id, None) {
                 Ok(return_code) => {
                     println!("subscribe return code {:?}", return_code);
                 }, Err(_) => {
